@@ -8,74 +8,106 @@
 <meta name="claude:search" content="Graphic design and video editing portfolio for Idris Damilola Hamid. Brand graphics, flyers, social media designs, video editing, customer communication and computer work.">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f5f7fb;--ink:#14213d;--blue:#1d3fbb;--on:#fff;--air:#e5383b;--line:#cdd5e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1730;--ink:#e8edfa;--blue:#2445b8;--line:#2c385e}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1730;--ink:#e8edfa;--blue:#2445b8;--line:#2c385e}
+:root{--ink:#17170f;--paper:#f4f1e8;--lime:#d9ff5f;--coral:#ff704d;--violet:#6c63ff;--line:rgba(23,23,15,.14);--card:#fffdf7;--shadow:0 24px 60px rgba(23,23,15,.12)}
 *{box-sizing:border-box;margin:0}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{background:var(--bg);color:var(--ink);font:17px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
-.w{max-width:760px;margin:auto;padding:0 22px}
-header{background:var(--blue);color:var(--on);padding:56px 0 44px}
-.header-grid{display:grid;grid-template-columns:minmax(0,1fr) 210px;align-items:end;gap:28px}
-h1{font-size:clamp(3rem,15vw,6.5rem);line-height:.92;font-weight:800;letter-spacing:-.03em}
-.owner-frame{margin:0;transform:rotate(2deg)}
-.owner-frame img{display:block;width:100%;height:260px;object-fit:cover;object-position:center 20%;border:8px solid rgba(255,255,255,.92);border-bottom-width:38px;border-radius:4px;box-shadow:0 18px 40px rgba(7,18,57,.28)}
-.owner-frame figcaption{height:0;position:relative;top:-31px;text-align:center;color:#14213d;font-weight:800;font-size:.9rem}
-header p{max-width:34em;margin-top:22px}
-a.btn{display:inline-block;margin-top:24px;background:var(--air);color:#fff;padding:12px 22px;border-radius:40px;text-decoration:none;font-weight:600}
-a:focus-visible{outline:3px solid var(--air);outline-offset:3px}
-section{padding-top:44px}
-h2{font-size:1.7rem;font-weight:800;border-bottom:3px solid var(--ink);padding-bottom:8px}
-.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
-h3{font-size:1.1rem;font-weight:600}
-ul{list-style:none;padding:0}
-li{padding:14px 0;border-bottom:1px solid var(--line)}
-footer{margin-top:52px;background:var(--blue);color:var(--on);padding:40px 0}
-footer h2{border-color:var(--on)}
-footer a{display:block;color:var(--on);font-size:1.6rem;font-weight:600;margin-top:14px}
-.s{padding:22px 0;border-bottom:1px solid var(--line)}.s h3{font-size:1.45rem;font-weight:800;margin-bottom:10px}.s p{margin-top:8px}ol{padding-left:22px}ol li{border:0;padding:8px 0}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
-.gallery img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:var(--line)}
-@media(max-width:620px){.header-grid{grid-template-columns:1fr}.owner-frame{width:min(220px,70%);justify-self:center;margin-top:12px}h1{font-size:clamp(3rem,17vw,5rem)}.gallery{grid-template-columns:1fr}}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+.skip{position:absolute;left:-9999px}.skip:focus{left:20px;top:20px;z-index:99;background:var(--lime);padding:10px 16px}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;max-width:1180px;margin:auto;padding:0 28px}
+.brand{font-weight:800;text-decoration:none;letter-spacing:-.04em}.brand span{color:var(--coral)}
+.navlinks{display:flex;gap:8px}.navlinks a{text-decoration:none;font-size:.88rem;font-weight:700;padding:9px 12px;border-radius:999px}.navlinks a:hover{background:var(--ink);color:white}
+.hero{min-height:720px;position:relative;display:flex;align-items:center;border-bottom:1px solid var(--line);overflow:hidden}
+.hero:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:var(--lime);right:-170px;top:-180px;filter:blur(1px)}
+.hero:after{content:"";position:absolute;width:240px;height:240px;border:44px solid var(--violet);border-radius:50%;left:-180px;bottom:-150px}
+.wrap{max-width:1180px;margin:auto;padding:0 28px;width:100%}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);align-items:center;gap:48px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;text-transform:uppercase;font-size:.78rem;letter-spacing:.16em;font-weight:800;margin-bottom:22px}.eyebrow:before{content:"";width:38px;height:3px;background:var(--coral)}
+h1{font-size:clamp(4.3rem,9vw,8.7rem);line-height:.82;letter-spacing:-.075em;text-wrap:balance}.accent{color:var(--coral);font-style:italic}.hero-copy{max-width:620px;margin-top:26px;font-size:clamp(1.05rem,2vw,1.35rem);line-height:1.55}
+.actions{display:flex;gap:12px;margin-top:34px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:800;transition:.25s}.btn.primary{background:var(--ink);color:white}.btn:hover{transform:translateY(-4px);box-shadow:6px 8px 0 var(--lime)}
+.portrait-wrap{position:relative;justify-self:end;width:min(410px,100%)}
+.portrait-card{height:min(560px,68vw);min-height:450px;border:10px solid var(--card);border-radius:48% 48% 18px 18px;overflow:hidden;background:#ddd;box-shadow:var(--shadow);transform:rotate(2deg)}
+.portrait-card img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}.portrait-card:hover img{transform:scale(1.035)}
+.sticker{position:absolute;z-index:3;display:grid;place-items:center;width:112px;height:112px;border-radius:50%;background:var(--lime);font-weight:800;text-align:center;transform:rotate(-10deg);left:-44px;bottom:70px;box-shadow:0 12px 30px rgba(23,23,15,.16);animation:float 3.5s ease-in-out infinite}.sticker:after{content:"";position:absolute;inset:8px;border:1px dashed var(--ink);border-radius:50%}
+.marquee{background:var(--ink);color:white;overflow:hidden;white-space:nowrap;padding:15px 0;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.marquee div{display:inline-block;animation:marquee 18s linear infinite}.marquee span{color:var(--lime);margin:0 18px}
+section{padding:110px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:38px}.section-kicker{text-transform:uppercase;letter-spacing:.15em;color:var(--coral);font-size:.78rem;font-weight:800}.section-head h2{font-size:clamp(3rem,7vw,6.2rem);line-height:.92;letter-spacing:-.06em;margin-top:8px}.section-head p{max-width:360px;line-height:1.6}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.service{min-height:330px;padding:28px;border:1px solid var(--line);border-radius:24px;background:var(--card);display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;transition:.35s}.service:hover{transform:translateY(-10px);box-shadow:var(--shadow)}.service:nth-child(2){background:var(--lime)}.service:nth-child(3){background:#dcd9ff}.service-num{position:absolute;top:24px;right:24px;font-size:.78rem;font-weight:800}.service-icon{position:absolute;width:96px;height:96px;border:2px solid var(--ink);border-radius:50%;right:-20px;top:-20px;transition:.5s}.service:hover .service-icon{transform:rotate(135deg) scale(.9)}.service h3{font-size:2rem;letter-spacing:-.04em}.service p{margin-top:12px;line-height:1.55}
+.work{background:var(--ink);color:white}.work .section-kicker{color:var(--lime)}.work .section-head h2{color:white}.work-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}.work-card{grid-column:span 6;position:relative;border-radius:22px;overflow:hidden;background:#27271f;aspect-ratio:4/3}.work-card:nth-child(3n){grid-column:span 12;aspect-ratio:16/7}.work-card img{width:100%;height:100%;object-fit:cover;display:block;transition:.7s cubic-bezier(.2,.7,.2,1)}.work-card:hover img{transform:scale(1.055)}.work-card:after{content:"View project";position:absolute;right:18px;bottom:18px;background:var(--lime);color:var(--ink);border-radius:999px;padding:9px 14px;font-size:.78rem;font-weight:800;opacity:0;transform:translateY(8px);transition:.3s}.work-card:hover:after{opacity:1;transform:none}
+.process{display:grid;grid-template-columns:1fr 1fr;gap:60px}.process-list{border-top:1px solid var(--line)}.step{display:grid;grid-template-columns:60px 1fr;gap:18px;padding:24px 0;border-bottom:1px solid var(--line)}.step-num{width:44px;height:44px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:800}.step h3{font-size:1.45rem}.step p{margin-top:6px;line-height:1.55}.process-note{background:var(--coral);border-radius:28px;padding:38px;display:flex;flex-direction:column;justify-content:flex-end;min-height:420px;box-shadow:16px 16px 0 var(--lime);transform:rotate(-1deg)}.process-note blockquote{font-size:clamp(2.2rem,4vw,4rem);line-height:.98;letter-spacing:-.055em;font-weight:800}
+.credentials{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:20px;overflow:hidden}.credential{padding:28px;border-right:1px solid var(--line)}.credential:last-child{border-right:0}.credential strong{display:block;font-size:1.15rem;margin-bottom:8px}.credential span{opacity:.68}
+.contact{background:var(--violet);color:white}.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}.contact h2{font-size:clamp(4rem,8vw,7.5rem);line-height:.85;letter-spacing:-.07em}.contact h2 em{color:var(--lime);font-style:normal}.contact-links{display:flex;flex-direction:column}.contact-links a{font-size:clamp(1.2rem,2.5vw,2rem);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);padding:18px 0}.contact-links a:hover{color:var(--lime)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
+@keyframes marquee{to{transform:translateX(-50%)}}@keyframes float{50%{transform:rotate(-5deg) translateY(-12px)}}
+@media(max-width:900px){.hero{min-height:auto;padding:60px 0}.hero-grid{grid-template-columns:1fr}.portrait-wrap{justify-self:center;width:320px}.portrait-card{height:430px}.services{grid-template-columns:1fr}.service{min-height:270px}.section-head,.process,.contact-inner{grid-template-columns:1fr;display:grid}.process{gap:28px}.work-card,.work-card:nth-child(3n){grid-column:span 12;aspect-ratio:4/3}.credentials{grid-template-columns:1fr}.credential{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:620px){.nav{padding:0 18px}.navlinks a:first-child{display:none}.hero{padding:38px 0 70px}.wrap{padding:0 18px}.hero-grid{gap:34px}h1{font-size:clamp(3.7rem,19vw,5.4rem)}.portrait-wrap{width:250px}.portrait-card{height:350px;min-height:350px}.sticker{width:88px;height:88px;left:-24px;bottom:38px;font-size:.78rem}.section-head{align-items:start}.section-head p{margin-top:10px}section{padding:72px 0}.actions{flex-direction:column}.btn{width:100%}.credentials{border-radius:14px}.process-note{min-height:340px;padding:28px}.contact-inner{gap:28px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.sticker,.marquee div{animation:none}}
 </style>
 </head>
 <body>
-<header><div class="w">
-<div class="header-grid">
-<h1>Idris<br>Damilola<br>Hamid</h1>
-<figure class="owner-frame"><img src="idris-portfolio/product/images/Damilola picture.jpg" alt="Idris Damilola Hamid"><figcaption>Idris Damilola Hamid</figcaption></figure>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main navigation">
+<a class="brand" href="#top">IDRIS<span>.</span></a>
+<div class="navlinks"><a href="#services">Services</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
+</nav>
+<header class="hero" id="top">
+<div class="wrap"><div class="hero-grid">
+<div class="hero-text reveal">
+<div class="eyebrow">Graphic designer + video editor</div>
+<h1>Ideas that <span class="accent">move.</span></h1>
+<p class="hero-copy">I design bold visuals and edit engaging videos that turn attention into action.</p>
+<div class="actions"><a class="btn primary" href="#work">Explore my work</a><a class="btn" href="#contact">Start a project</a></div>
 </div>
-<p>I create bold graphic designs and polished video content that help brands look professional, communicate clearly and attract attention.</p>
-<a class="btn" href="#contact">View my services</a>
-</div></header>
-<main class="w">
-<section><h2>What I offer</h2>
-<div class="s"><h3>Graphic design</h3><p><b>The problem:</b> Businesses need strong visuals that earn attention and communicate their message quickly.</p><p><b>What I do:</b> Design flyers, social media graphics, brand visuals, promotional artwork and clean business materials.</p><p><b>What you get:</b> Professional, consistent designs ready for print or online use.</p></div><div class="s"><h3>Video editing</h3><p><b>The problem:</b> Raw footage is difficult to watch, poorly paced or not clear enough to keep viewers engaged.</p><p><b>What I do:</b> Edit videos, add effects and text, improve pacing, clean up cuts and create content for social media.</p><p><b>What you get:</b> Polished, engaging videos that communicate your message.</p></div><div class="s"><h3>Digital and office support</h3><p><b>The problem:</b> Records, documents and digital tasks can become scattered or time-consuming.</p><p><b>What I do:</b> Support computer-based tasks, organise files and prepare clear, well-formatted documents.</p><p><b>What you get:</b> Neat digital materials that are easy to use and find.</p></div>
-</section>
-<section id="work"><h2>My work</h2>
-<div class="gallery">
-<img src="idris-portfolio/product/images/Picture 1.jpg" alt="Work sample 1">
-<img src="idris-portfolio/product/images/Picture 2.jpg" alt="Work sample 2">
-<img src="idris-portfolio/product/images/Picture 3.jpg" alt="Work sample 3">
-<img src="idris-portfolio/product/images/Picture 4.jpg" alt="Work sample 4">
-<img src="idris-portfolio/product/images/Picture 5.jpg" alt="Work sample 5">
-<img src="idris-portfolio/product/images/Picture 6.jpg" alt="Work sample 6">
-<img src="idris-portfolio/product/images/Picture 7.jpg" alt="Work sample 7">
-<img src="idris-portfolio/product/images/Picture 8.jpg" alt="Work sample 8">
-<img src="idris-portfolio/product/images/Picture 9.jpg" alt="Work sample 9">
-<img src="idris-portfolio/product/images/Picture 10.jpg" alt="Work sample 10">
+<div class="portrait-wrap reveal">
+<div class="sticker">Available<br>for work</div>
+<figure class="portrait-card"><img src="idris-portfolio/product/images/Damilola picture.jpg" alt="Idris Damilola Hamid"></figure>
 </div>
-</section>
-<section><h2>How I work</h2>
-<ol><li>You tell me what is slowing you down.</li><li>We agree on one clear task and a date.</li><li>I do it and show you a draft.</li><li>I fix what needs fixing and hand it over.</li></ol></section>
-<section><h2>Why me</h2>
-<ul><li>ND in Mass Communication, Distinct Polytechnic (2023–2025)</li><li>Computer operator training, Skill Acquisition Center (2022–2023)</li><li>Office Assistant, JoyLeed Business Center (2021)</li></ul></section>
+</div></div>
+</header>
+<div class="marquee" aria-hidden="true"><div>Graphic design <span>✦</span> Video editing <span>✦</span> Brand visuals <span>✦</span> Social content <span>✦</span> Graphic design <span>✦</span> Video editing <span>✦</span> Brand visuals <span>✦</span> Social content <span>✦</span></div></div>
+<main id="main">
+<section id="services"><div class="wrap">
+<div class="section-head reveal"><div><div class="section-kicker">What I do</div><h2>Creative<br>services.</h2></div><p>Visuals and video designed to communicate clearly, look distinctive and help brands get noticed.</p></div>
+<div class="services">
+<article class="service reveal"><span class="service-num">01</span><span class="service-icon"></span><h3>Graphic design</h3><p>Flyers, social media graphics, brand visuals and promotional artwork made for clear impact.</p></article>
+<article class="service reveal"><span class="service-num">02</span><span class="service-icon"></span><h3>Video editing</h3><p>Clean cuts, effects, captions and pacing that turn raw footage into engaging video content.</p></article>
+<article class="service reveal"><span class="service-num">03</span><span class="service-icon"></span><h3>Digital support</h3><p>Organised files and polished documents that keep your business work efficient and professional.</p></article>
+</div></div></section>
+<section class="work" id="work"><div class="wrap">
+<div class="section-head reveal"><div><div class="section-kicker">Selected work</div><h2>Recent<br>projects.</h2></div><p>A selection of graphic work designed for print and digital audiences.</p></div>
+<div class="work-grid">
+<figure class="work-card reveal"><img src="idris-portfolio/product/images/Picture 1.jpg" alt="Graphic design project 1"></figure>
+<figure class="work-card reveal"><img src="idris-portfolio/product/images/Picture 2.jpg" alt="Graphic design project 2"></figure>
+<figure class="work-card reveal"><img src="idris-portfolio/product/images/Picture 3.jpg" alt="Graphic design project 3"></figure>
+<figure class="work-card reveal"><img src="idris-portfolio/product/images/Picture 4.jpg" alt="Graphic design project 4"></figure>
+<figure class="work-card reveal"><img src="idris-portfolio/product/images/Picture 5.jpg" alt="Graphic design project 5"></figure>
+<figure class="work-card reveal"><img src="idris-portfolio/product/images/Picture 6.jpg" alt="Graphic design project 6"></figure>
+<figure class="work-card reveal"><img src="idris-portfolio/product/images/Picture 7.jpg" alt="Graphic design project 7"></figure>
+<figure class="work-card reveal"><img src="idris-portfolio/product/images/Picture 8.jpg" alt="Graphic design project 8"></figure>
+<figure class="work-card reveal"><img src="idris-portfolio/product/images/Picture 9.jpg" alt="Graphic design project 9"></figure>
+<figure class="work-card reveal"><img src="idris-portfolio/product/images/Picture 10.jpg" alt="Graphic design project 10"></figure>
+</div></div></section>
+<section><div class="wrap">
+<div class="section-head reveal"><div><div class="section-kicker">How we work</div><h2>Simple.<br>Clear.</h2></div></div>
+<div class="process">
+<div class="process-list reveal">
+<div class="step"><span class="step-num">1</span><div><h3>Share the brief</h3><p>Tell me what you need, where it will be used and what it should achieve.</p></div></div>
+<div class="step"><span class="step-num">2</span><div><h3>Review the direction</h3><p>We align on the style, message and visual direction before production begins.</p></div></div>
+<div class="step"><span class="step-num">3</span><div><h3>Receive the finished work</h3><p>I refine the project and deliver polished files ready to use.</p></div></div>
+</div>
+<aside class="process-note reveal"><blockquote>Good design makes the message impossible to miss.</blockquote></aside>
+</div></div></section>
+<section><div class="wrap">
+<div class="section-head reveal"><div><div class="section-kicker">Experience</div><h2>Built on<br>practice.</h2></div></div>
+<div class="credentials reveal"><div class="credential"><strong>Mass Communication</strong><span>ND, Distinct Polytechnic · 2023–2025</span></div><div class="credential"><strong>Computer Operations</strong><span>Skill Acquisition Center · 2022–2023</span></div><div class="credential"><strong>Office Experience</strong><span>Office Assistant · JoyLeed Business Center</span></div></div>
+</div></section>
 </main>
-<footer id="contact"><div class="w">
-<h2>Contact</h2>
-<a href="tel:+2348051187245">0805 118 7245</a>
-<a href="tel:+2348102463506">0810 246 3506</a>
-<p style="margin-top:18px">Lagos Island, Lagos. References available on request.</p>
-</div></footer>
+<footer class="contact" id="contact"><div class="wrap"><div class="contact-inner">
+<h2>Let’s make<br>it <em>visible.</em></h2>
+<div class="contact-links"><a href="tel:+2348051187245">0805 118 7245 ↗</a><a href="tel:+2348102463506">0810 246 3506 ↗</a><a href="#top">Lagos, Nigeria · Back to top ↑</a></div>
+</div></div></footer>
+<script>
+const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
 </body>
 </html>
